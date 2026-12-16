@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <title>Discord Server Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <main class="shell">
+    <section id="languageScreen" class="panel welcome">
+      <div class="brand-mark">D</div>
+      <p class="eyebrow">DISCORD TOOLS</p>
+      <h1>مرحباً بك</h1>
+      <p class="muted">اختر لغة الموقع للمتابعة</p>
+      <div class="language-buttons">
+        <button class="primary" id="arabicBtn">العربية 🇩🇿</button>
+        <button class="secondary" id="englishBtn">English 🇬🇧</button>
+      </div>
+    </section>
+
+    <section id="appScreen" class="panel app hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark small">D</span><span>SERVER CHECKER</span></div>
+        <button id="switchLang" class="lang-switch">English</button>
+      </header>
+      <div class="intro">
+        <p class="eyebrow">DISCORD SERVER TOOLS</p>
+        <h1 data-i18n="title">افحص سيرفر ديسكورد</h1>
+        <p class="muted" data-i18n="subtitle">ضع رابط دعوة السيرفر لعرض المعلومات العامة المتاحة.</p>
+      </div>
+      <form id="checkForm" class="search">
+        <label for="inviteInput" data-i18n="inviteLabel">رابط دعوة السيرفر</label>
+        <div class="input-row">
+          <input id="inviteInput" type="text" placeholder="https://discord.gg/example" autocomplete="off" required>
+          <button class="primary" id="checkBtn" type="submit" data-i18n="check">فحص السيرفر</button>
+        </div>
+      </form>
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <article id="result" class="server-card hidden">
+        <div class="server-head">
+          <img id="serverIcon" class="server-icon" alt="Server icon">
+          <div class="server-title">
+            <h2 id="serverName">Server name</h2>
+            <p id="serverDescription" class="muted"></p>
+            <span id="verifiedBadge" class="tag hidden">VERIFIED</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span data-i18n="members">الأعضاء التقريبيون</span><strong id="members">—</strong></div>
+          <div class="stat"><span data-i18n="online">المتصلون التقريبيون</span><strong id="online">—</strong></div>
+          <div class="stat"><span data-i18n="boosts">التعزيزات</span><strong id="boosts">—</strong></div>
+          <div class="stat"><span data-i18n="serverId">معرّف السيرفر</span><strong id="serverId">—</strong></div>
+        </div>
+        <div class="features">
+          <h3 data-i18n="features">مزايا السيرفر</h3>
+          <div id="featureList" class="feature-list"></div>
+        </div>
+        <button id="copyInvite" class="copy-button" type="button" data-i18n="copy">نسخ رابط السيرفر</button>
+      </article>
+      <footer data-i18n="footer">أداة تعرض المعلومات العامة التي يوفرها Discord عبر رابط الدعوة.</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
